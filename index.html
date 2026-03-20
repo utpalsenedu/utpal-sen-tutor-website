@@ -310,18 +310,37 @@
       font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--muted);
     }
-    .field input, .field select, .field textarea {
+    .field input, .field textarea {
       background: var(--surface); border: 1px solid var(--border);
       color: var(--text); padding: 0.9rem 1rem;
       font-family: var(--body); font-size: 0.9rem; font-weight: 300;
-      outline: none; resize: vertical; -webkit-appearance: none;
+      outline: none; resize: vertical;
       transition: border-color 0.25s, background 0.25s;
     }
     .field input::placeholder, .field textarea::placeholder { color: rgba(237,234,226,0.2); }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--gold); background: var(--surface2);
+    .field input:focus, .field textarea:focus { border-color: var(--gold); background: var(--surface2); }
+    .custom-select { position: relative; }
+    .custom-select select {
+      width: 100%;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); padding: 0.9rem 2.5rem 0.9rem 1rem;
+      font-family: var(--body); font-size: 0.9rem; font-weight: 300;
+      outline: none; cursor: pointer;
+      appearance: none; -webkit-appearance: none; -moz-appearance: none;
+      transition: border-color 0.25s, background 0.25s;
     }
-    .field select option { background: var(--surface); color: var(--text); }
+    .custom-select select:focus { border-color: var(--gold); background: var(--surface2); }
+    .custom-select select option { background: #1a1e28; color: var(--text); }
+    .custom-select::after {
+      content: '';
+      position: absolute; right: 1rem; top: 50%;
+      transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--gold);
+      pointer-events: none;
+    }
     .submit-btn {
       margin-top: 0.5rem;
       display: inline-flex; align-items: center; gap: 0.8rem;
@@ -553,7 +572,7 @@
           <div class="contact-item-icon">✉</div>
           <div>
             <div class="contact-item-label">Email</div>
-            <div class="contact-item-value"><a href="mailto:utpalsenedu@gmail.com">utpalsenedu@gmail.com</a></div>
+            <div class="contact-item-value"><a href="/cdn-cgi/l/email-protection#21545551404d52444f44455461464c40484d0f424e4c"><span class="__cf_email__" data-cfemail="70050400111c03151e15140530171d11191c5e131f1d">[email&#160;protected]</span></a></div>
           </div>
         </div>
         <div class="contact-item">
@@ -587,24 +606,28 @@
       <div class="form-row">
         <div class="field">
           <label for="fclass">Student's Class</label>
-          <select id="fclass" name="class">
-            <option value="">Select class</option>
-            <option>Class 6</option>
-            <option>Class 7</option>
-            <option>Class 8</option>
-            <option>Class 9</option>
-            <option>Class 10</option>
-          </select>
+          <div class="custom-select">
+            <select id="fclass" name="class">
+              <option value="">Select class</option>
+              <option>Class 6</option>
+              <option>Class 7</option>
+              <option>Class 8</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+            </select>
+          </div>
         </div>
         <div class="field">
           <label for="fsubject">Subject</label>
-          <select id="fsubject" name="subject">
-            <option value="">Select subject</option>
-            <option>Mathematics</option>
-            <option>Physics</option>
-            <option>Chemistry</option>
-            <option>Multiple Subjects</option>
-          </select>
+          <div class="custom-select">
+            <select id="fsubject" name="subject">
+              <option value="">Select subject</option>
+              <option>Mathematics</option>
+              <option>Physics</option>
+              <option>Chemistry</option>
+              <option>Multiple Subjects</option>
+            </select>
+          </div>
         </div>
       </div>
       <div class="field">
@@ -625,10 +648,4 @@
 <footer>
   <div class="footer-left">
     <div class="footer-mono">US</div>
-    <p>© 2025 Dr. Utpal Sen &nbsp;·&nbsp; CBSE Tutor, Class 6–10</p>
-  </div>
-  <p><a href="mailto:utpalsenedu@gmail.com">utpalsenedu@gmail.com</a></p>
-</footer>
-
-</body>
-</html>
+    <p>© 2025 Dr. Utpal Sen &nbsp;·&nbsp;
