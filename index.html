@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Utpal Sen — CBSE Tutor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161e;
+      --surface2: #1a1e28;
+      --border: rgba(255,255,255,0.07);
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-dim: rgba(201,168,76,0.15);
+      --text: #edeae2;
+      --muted: rgba(237,234,226,0.5);
+      --faint: rgba(237,234,226,0.08);
+      --display: 'Playfair Display', Georgia, serif;
+      --body: 'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5vw;
+      background: rgba(13,15,20,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-monogram {
+      width: 38px; height: 38px;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-size: 0.9rem; color: var(--gold);
+    }
+    .nav-name { font-family: var(--display); font-size: 1rem; font-weight: 400; color: var(--text); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.76rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none;
+      transition: color 0.25s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transition: transform 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--bg); background: var(--gold);
+      padding: 0.65rem 1.4rem; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 10rem 5vw 6rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--display);
+      font-size: clamp(10rem, 22vw, 22rem);
+      font-weight: 900; font-style: italic;
+      color: rgba(255,255,255,0.018);
+      white-space: nowrap; pointer-events: none; user-select: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 6rem; align-items: end;
+      position: relative; z-index: 1;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 2rem;
+    }
+    .hero-tag::before {
+      content: ''; display: inline-block;
+      width: 28px; height: 1px; background: var(--gold);
+    }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(3.5rem, 7vw, 7.5rem);
+      font-weight: 700; line-height: 1; letter-spacing: -0.02em;
+    }
+    h1 .dr { font-weight: 400; font-style: italic; color: var(--muted); font-size: 0.5em; display: block; margin-bottom: 0.2em; }
+    h1 .first { display: block; }
+    h1 .last { display: block; color: var(--gold); }
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+      color: var(--muted); font-weight: 300;
+      margin-top: 1.5rem; max-width: 480px; line-height: 1.8;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 2rem; margin-top: 3rem;
+    }
+    .btn-primary {
+      display: inline-block; padding: 1rem 2.4rem;
+      background: var(--gold); color: var(--bg);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none;
+      border-bottom: 1px solid var(--border); padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+    .hero-stat-stack { display: flex; flex-direction: column; gap: 2rem; text-align: right; }
+    .hero-stat-num {
+      font-family: var(--display); font-size: 3.5rem; font-weight: 700;
+      color: var(--gold); line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.7rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); margin-top: 0.3rem;
+    }
+    .hero-divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-top: 5rem; position: relative; z-index: 1;
+    }
+
+    /* SHARED SECTION */
+    .section-wrap { padding: 7rem 5vw; }
+    .section-header { margin-bottom: 4rem; }
+    .label {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+    }
+    .label::before {
+      content: ''; display: inline-block;
+      width: 20px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* SUBJECTS */
+    #subjects { background: var(--surface); }
+    .subjects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .subject-card {
+      background: var(--surface); padding: 3rem 2.5rem;
+      position: relative; overflow: hidden; transition: background 0.3s;
+    }
+    .subject-card:hover { background: var(--surface2); }
+    .subject-glyph {
+      font-family: var(--display); font-size: 5rem;
+      font-weight: 900; font-style: italic;
+      color: var(--gold-dim);
+      position: absolute; top: -1rem; right: 1.5rem;
+      line-height: 1; user-select: none;
+      transition: color 0.3s;
+    }
+    .subject-card:hover .subject-glyph { color: rgba(201,168,76,0.25); }
+    .subject-icon-box {
+      width: 48px; height: 48px; border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.8rem;
+      position: relative; z-index: 1;
+    }
+    .subject-name {
+      font-family: var(--display); font-size: 1.6rem; font-weight: 700;
+      margin-bottom: 1rem; position: relative; z-index: 1;
+    }
+    .subject-desc {
+      font-size: 0.87rem; color: var(--muted); line-height: 1.8;
+      margin-bottom: 2rem; position: relative; z-index: 1;
+    }
+    .subject-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; position: relative; z-index: 1; }
+    .tag {
+      font-size: 0.66rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.28rem 0.7rem;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+
+    /* CLASSES */
+    #classes { background: var(--bg); }
+    .classes-strip {
+      display: flex;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+    .class-block {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 3.5rem 1rem;
+      border-right: 1px solid var(--border);
+      position: relative; overflow: hidden;
+      transition: background 0.3s; cursor: default;
+    }
+    .class-block:last-child { border-right: none; }
+    .class-block::before {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0; background: var(--gold-dim);
+      transition: height 0.35s ease;
+    }
+    .class-block:hover { background: var(--surface); }
+    .class-block:hover::before { height: 100%; }
+    .class-num {
+      font-family: var(--display); font-size: 4.5rem;
+      font-weight: 900; line-height: 1; color: var(--gold);
+      position: relative; z-index: 1;
+      transition: transform 0.3s;
+    }
+    .class-block:hover .class-num { transform: scale(1.08); }
+    .class-roman {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      margin-top: 0.5rem; position: relative; z-index: 1;
+    }
+    .class-board {
+      font-size: 0.6rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+      opacity: 0.6; margin-top: 0.3rem;
+      position: relative; z-index: 1;
+    }
+
+    /* APPROACH */
+    #approach { background: var(--surface); }
+    .approach-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 1rem;
+    }
+    .approach-card {
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 2.5rem; position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .approach-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .approach-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .approach-card:hover::after { opacity: 1; }
+    .approach-index {
+      font-family: var(--display); font-size: 4rem; font-weight: 900;
+      color: var(--faint); line-height: 1; margin-bottom: 1.5rem;
+    }
+    .approach-title { font-family: var(--display); font-size: 1.35rem; font-weight: 700; margin-bottom: 0.8rem; }
+    .approach-text { font-size: 0.87rem; color: var(--muted); line-height: 1.8; }
+
+    /* CONTACT */
+    #contact { background: var(--bg); }
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 6rem; align-items: start; margin-top: 1rem;
+    }
+    .contact-desc { font-size: 0.93rem; color: var(--muted); line-height: 1.85; margin-bottom: 3rem; }
+    .contact-detail { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-item-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--gold);
+    }
+    .contact-item-label {
+      font-size: 0.66rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem;
+    }
+    .contact-item-value { font-family: var(--display); font-size: 1rem; font-style: italic; }
+    .contact-item-value a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+    .contact-item-value a:hover { color: var(--gold); }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.45rem; }
+    .field label {
+      font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .field input, .field select, .field textarea {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); padding: 0.9rem 1rem;
+      font-family: var(--body); font-size: 0.9rem; font-weight: 300;
+      outline: none; resize: vertical; -webkit-appearance: none;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(237,234,226,0.2); }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold); background: var(--surface2);
+    }
+    .field select option { background: var(--surface); color: var(--text); }
+    .submit-btn {
+      margin-top: 0.5rem;
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      padding: 1rem 2.4rem;
+      background: var(--gold); color: var(--bg);
+      border: none; font-family: var(--body);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer; align-self: flex-start;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .submit-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-left { display: flex; align-items: center; gap: 0.8rem; }
+    .footer-mono {
+      width: 28px; height: 28px; border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-size: 0.72rem; color: var(--gold);
+    }
+    footer p { font-size: 0.76rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--gold); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .hero-tag      { animation: fadeUp 0.7s ease 0.1s both; }
+    h1             { animation: fadeUp 0.7s ease 0.25s both; }
+    .hero-subtitle { animation: fadeUp 0.7s ease 0.4s both; }
+    .hero-actions  { animation: fadeUp 0.7s ease 0.55s both; }
+    .hero-right    { animation: fadeIn 0.9s ease 0.5s both; }
+    .hero-divider  { animation: fadeIn 1.2s ease 0.7s both; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { padding: 1rem 4vw; }
+      .nav-links, .nav-cta { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .subjects-grid, .approach-grid { grid-template-columns: 1fr; }
+      .subject-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .classes-strip { flex-wrap: wrap; }
+      .class-block { flex: 0 0 33.33%; border-bottom: 1px solid var(--border); }
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .section-wrap { padding: 5rem 4vw; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">
+    <div class="nav-monogram">US</div>
+    <span class="nav-name">Dr. Utpal Sen</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enrol Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">LEARN</div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <p class="hero-tag">CBSE Tutor &nbsp;·&nbsp; Class 6 – 10</p>
+      <h1>
+        <span class="dr">Dr.</span>
+        <span class="first">Utpal</span>
+        <span class="last">Sen</span>
+      </h1>
+      <p class="hero-subtitle">
+        Expert tuition in Mathematics, Physics &amp; Chemistry — building strong foundations and guiding students to excel in their CBSE board examinations.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book a Session</a>
+        <a href="#subjects" class="btn-ghost">Explore Subjects</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-stack">
+        <div class="hero-stat">
+          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-label">Core Subjects</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">6–10</div>
+          <div class="hero-stat-label">Grade Range</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">CBSE</div>
+          <div class="hero-stat-label">Board Curriculum</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects" class="section-wrap">
+  <div class="section-header">
+    <p class="label">What I Teach</p>
+    <h2 class="section-title">Core <em>Subjects</em></h2>
+  </div>
+  <div class="subjects-grid">
+    <div class="subject-card">
+      <span class="subject-glyph">∑</span>
+      <div class="subject-icon-box">∑</div>
+      <h3 class="subject-name">Mathematics</h3>
+      <p class="subject-desc">Algebra, geometry, mensuration, trigonometry, and statistics — building precise analytical thinking firmly rooted in the CBSE syllabus.</p>
+      <div class="subject-tags">
+        <span class="tag">Class 6</span><span class="tag">Class 7</span>
+        <span class="tag">Class 8</span><span class="tag">Class 9</span>
+        <span class="tag">Class 10</span>
+      </div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-glyph">⚛</span>
+      <div class="subject-icon-box">⚛</div>
+      <h3 class="subject-name">Physics</h3>
+      <p class="subject-desc">Motion, force, light, electricity, and magnetism — taught with conceptual depth and problem-solving precision for board exam success.</p>
+      <div class="subject-tags">
+        <span class="tag">Class 8</span><span class="tag">Class 9</span>
+        <span class="tag">Class 10</span>
+      </div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-glyph">⚗</span>
+      <div class="subject-icon-box">⚗</div>
+      <h3 class="subject-name">Chemistry</h3>
+      <p class="subject-desc">Atoms, molecules, reactions, acids, bases, and materials — making complex chemistry clear, engaging, and examination-ready.</p>
+      <div class="subject-tags">
+        <span class="tag">Class 8</span><span class="tag">Class 9</span>
+        <span class="tag">Class 10</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section id="classes" class="section-wrap">
+  <div class="section-header">
+    <p class="label">Who I Teach</p>
+    <h2 class="section-title">Classes <em>Offered</em></h2>
+  </div>
+  <div class="classes-strip">
+    <div class="class-block">
+      <div class="class-num">6</div>
+      <div class="class-roman">Class VI</div>
+      <div class="class-board">CBSE</div>
+    </div>
+    <div class="class-block">
+      <div class="class-num">7</div>
+      <div class="class-roman">Class VII</div>
+      <div class="class-board">CBSE</div>
+    </div>
+    <div class="class-block">
+      <div class="class-num">8</div>
+      <div class="class-roman">Class VIII</div>
+      <div class="class-board">CBSE</div>
+    </div>
+    <div class="class-block">
+      <div class="class-num">9</div>
+      <div class="class-roman">Class IX</div>
+      <div class="class-board">CBSE</div>
+    </div>
+    <div class="class-block">
+      <div class="class-num">10</div>
+      <div class="class-roman">Class X</div>
+      <div class="class-board">CBSE</div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach" class="section-wrap">
+  <div class="section-header">
+    <p class="label">My Philosophy</p>
+    <h2 class="section-title">How I <em>Teach</em></h2>
+  </div>
+  <div class="approach-grid">
+    <div class="approach-card">
+      <div class="approach-index">01</div>
+      <h3 class="approach-title">Concept First</h3>
+      <p class="approach-text">Every session begins with a clear intuitive understanding of the underlying concept. When students grasp the "why", solving problems becomes natural — not mechanical.</p>
+    </div>
+    <div class="approach-card">
+      <div class="approach-index">02</div>
+      <h3 class="approach-title">Personalised Pace</h3>
+      <p class="approach-text">Each student learns differently. Sessions adapt to the individual's current level, learning style, and specific weak areas — so no student is ever left behind.</p>
+    </div>
+    <div class="approach-card">
+      <div class="approach-index">03</div>
+      <h3 class="approach-title">Exam Readiness</h3>
+      <p class="approach-text">Structured practice using CBSE-pattern questions, previous year papers, and timed tests builds the confidence and stamina needed to perform on exam day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-wrap">
+  <div class="section-header">
+    <p class="label">Get In Touch</p>
+    <h2 class="section-title">Let's <em>Connect</em></h2>
+  </div>
+  <div class="contact-layout">
+    <div>
+      <p class="contact-desc">
+        Interested in enrolling your child, or have questions about the sessions? Reach out and I'll be happy to discuss your student's learning needs and how I can help them grow.
+      </p>
+      <div class="contact-detail">
+        <div class="contact-item">
+          <div class="contact-item-icon">✉</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value"><a href="mailto:utpalsenedu@gmail.com">utpalsenedu@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📚</div>
+          <div>
+            <div class="contact-item-label">Board</div>
+            <div class="contact-item-value">CBSE Curriculum</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🎓</div>
+          <div>
+            <div class="contact-item-label">Classes</div>
+            <div class="contact-item-value">Class 6 — Class 10</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" action="mailto:utpalsenedu@gmail.com" method="GET" enctype="text/plain">
+      <div class="form-row">
+        <div class="field">
+          <label for="fname">Student / Parent Name</label>
+          <input type="text" id="fname" name="name" placeholder="Full name" required/>
+        </div>
+        <div class="field">
+          <label for="fcontact">Phone or Email</label>
+          <input type="text" id="fcontact" name="contact" placeholder="How to reach you" required/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="fclass">Student's Class</label>
+          <select id="fclass" name="class">
+            <option value="">Select class</option>
+            <option>Class 6</option>
+            <option>Class 7</option>
+            <option>Class 8</option>
+            <option>Class 9</option>
+            <option>Class 10</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fsubject">Subject</label>
+          <select id="fsubject" name="subject">
+            <option value="">Select subject</option>
+            <option>Mathematics</option>
+            <option>Physics</option>
+            <option>Chemistry</option>
+            <option>Multiple Subjects</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fmessage">Message</label>
+        <textarea id="fmessage" name="message" rows="5" placeholder="Tell me about your child's learning needs..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">
+        Send Message
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-mono">US</div>
+    <p>© 2025 Dr. Utpal Sen &nbsp;·&nbsp; CBSE Tutor, Class 6–10</p>
+  </div>
+  <p><a href="mailto:utpalsenedu@gmail.com">utpalsenedu@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
